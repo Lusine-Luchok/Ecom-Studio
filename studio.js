@@ -19,10 +19,15 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
    if (isIntersecting) { target.classList.add('studio-reveal'); seen.unobserve(target); }
   });
  }, {threshold: 0.14});
- document.querySelectorAll('.course-promo,.metrics,.discount,.offer-ribbon,.studio-quote,.card,.project-card,.team-story,.project-feature').forEach(el=>seen.observe(el));
+ document.querySelectorAll('.course-promo,.metrics,.discount,.offer-ribbon,.studio-quote,.card,.project-card,.team-story,.project-feature,.countdown-panel,.section-head,.hero-slider').forEach(el=>seen.observe(el));
 }
 document.querySelectorAll('.project-remote img').forEach(img=>{
  const fallback=()=>img.classList.add('cover-unavailable');
  img.addEventListener('error',fallback);
  if(img.complete && !img.naturalWidth)fallback();
 });
+
+/* Armenia time: registration is open through January 7. */
+(()=>{const section=document.getElementById('registration-countdown');if(!section)return;const deadline=Date.parse('2027-01-08T00:00:00+04:00');let timer;
+function tick(){const left=Math.max(0,Math.floor((deadline-Date.now())/1000));const vals={days:Math.floor(left/86400),hours:Math.floor(left%86400/3600),minutes:Math.floor(left%3600/60),seconds:left%60};for(const key in vals){section.querySelector('[data-count="'+key+'"]').textContent=String(vals[key]).padStart(2,'0')}if(Date.now()>=deadline){section.hidden=true;clearInterval(timer);document.querySelectorAll('.cohort-open').forEach(el=>el.hidden=true);document.querySelectorAll('.cohort-closed').forEach(el=>el.hidden=false)}}
+tick();if(!section.hidden)timer=setInterval(tick,1000);})();
