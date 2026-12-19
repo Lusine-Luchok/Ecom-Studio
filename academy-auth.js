@@ -13,8 +13,55 @@ function email(){return $("login-email").value.trim().toLowerCase()}
 function validEmail(){return $("login-email").reportValidity()}
 async function perform(fn){buttonsBusy(true);try{await fn()}catch(e){error(e)}finally{buttonsBusy(false)}}
 $("login-form").addEventListener("submit",e=>{e.preventDefault();perform(async()=>{const {error:e}=await db.auth.signInWithPassword({email:email(),password:$("login-password").value});$("login-password").value="";if(e)throw e;await refresh()})});
-$("signup").onclick=()=>{if(!$("login-form").reportValidity())return;perform(async()=>{const {error:e}=await db.auth.signUp({email:email(),password:$("login-password").value,options:{emailRedirectTo:redirect}});$("login-password").value="";if(e)throw e;status("Եթե գրանցումը հաջողվել է, հաստատեք Ձեր էլ․ հասցեն ստացված նամակով։","If registration succeeded, confirm your email using the message sent.")})};
-$("reset").onclick=()=>{if(!validEmail())return;perform(async()=>{const {error:e}=await db.auth.resetPasswordForEmail(email(),{redirectTo:redirect});if(e)throw e;status("Եթե հաշիվն առկա է, կստանաք վերականգնման նամակ։","If the account exists, you will receive a recovery email.")})};
+const nameLabel = node("label", "Անուն և ազգանուն");
+nameLabel.htmlFor = "signup-name";
+
+const nameInput = node("input");
+nameInput.id = "signup-name";
+nameInput.type = "text";
+nameInput.placeholder = "Անուն և ազգանուն (գրանցման համար)";
+nameInput.autocomplete = "name";
+nameInput.maxLength = 150;
+
+$("login-form").prepend(nameLabel, nameInput);
+
+$("signup").onclick = () => {
+    if (!$("login-form").reportValidity()) return;
+
+    const fullName = nameInput.value.trim();
+
+    if (fullName.split(/\s+/).length < 2) {
+        status(
+            "Խնդրում ենք նշել Ձեր անունը և ազգանունը։",
+            "Please enter your first and last name.",
+            true
+        );
+        nameInput.focus();
+        return;
+    }
+
+    perform(async () => {
+        const { error: e } = await db.auth.signUp({
+            email: email(),
+            password: $("login-password").value,
+            options: {
+                emailRedirectTo: redirect,
+                data: {
+                    full_name: fullName
+                }
+            }
+        });
+
+        $("login-password").value = "";
+
+        if (e) throw e;
+
+        status(
+            "Հաստատեք Ձեր էլ․ հասցեն ստացված նամակով։ Ձեր հայտը կուղարկվի ադմինիստրատորին։",
+            "Verify your email. Your request will be sent to the administrator."
+        );
+    });
+};$("reset").onclick=()=>{if(!validEmail())return;perform(async()=>{const {error:e}=await db.auth.resetPasswordForEmail(email(),{redirectTo:redirect});if(e)throw e;status("Եթե հաշիվն առկա է, կստանաք վերականգնման նամակ։","If the account exists, you will receive a recovery email.")})};
 $("recovery-form").onsubmit=e=>{e.preventDefault();perform(async()=>{const {error:e}=await db.auth.updateUser({password:$("new-password").value});$("new-password").value="";if(e)throw e;recovery=false;await db.auth.signOut();await refresh();status("Նոր գաղտնաբառը պահպանված է։ Մուտք գործեք։","Password saved. Sign in.")})};
 $("logout").onclick=async()=>{await db.auth.signOut();await refresh()};
 function clear(){me=null;rows=[];$("materials").replaceChildren();$("member-list").replaceChildren();$("member-cohort").replaceChildren();$("academy-admin").hidden=true;$("academy-dashboard").hidden=true}
