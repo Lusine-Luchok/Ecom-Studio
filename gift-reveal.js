@@ -30,11 +30,10 @@ $("gift-open").onclick=()=>{
  const ymd=["year","month","day"].map(k=>today.find(p=>p.type===k).value).join("-");
  const expired=card.valid_until&&card.valid_until<ymd;
  const active=card.status==="active"&&!expired&&!card.is_test;
- set("gift-state",card.is_test?tr("Փորձնական քարտ է, չի օգտագործվում գրանցման համար։","Test card, not valid for registration."):card.status==="redeemed"?tr("Քարտն արդեն օգտագործվել է։","Already redeemed."):card.status==="cancelled"?tr("Քարտը չեղարկվել է։","Cancelled."):expired?tr("Քարտի ժամկետն ավարտվել է։","Expired."):tr("Քարտն ակտիվ է։ Գրանցման համար ուղարկեք մեզ ձեր նվեր կոդը։","Active. Send us your gift code to register."));
+ set("gift-state",card.is_test?tr("Փորձնական քարտ է, չի օգտագործվում գրանցման համար։","Test card, not valid for registration."):card.status==="redeemed"?tr("Քարտն արդեն օգտագործվել է։","Already redeemed."):card.status==="cancelled"?tr("Քարտը չեղարկվել է։","Cancelled."):expired?tr("Քարտի ժամկետն ավարտվել է։","Expired."):tr("Քարտն ակտիվ է։ Օգտվելու համար կապ հաստատեք մեզ հետ։","Active. Contact us to redeem your gift."));
  $("gift-activate").hidden=!active;$("gift-demo").hidden=!card.is_test;$("gift-received").focus();
  },delay);
 };
-$("gift-copy").onclick=async()=>{try{await navigator.clipboard.writeText(card.gift_code);set("gift-copy",tr("Պատճենված է","Copied"));}catch{set("gift-copy",tr("Ընտրեք և պատճենեք կոդը","Select and copy the code"));}};
 $("gift-demo").onclick=()=>set("gift-demo-result",tr("Փորձարկումը հաջողվեց։ Իրական քարտի դեպքում այստեղից կանցնեք մեր Instagram Direct՝ գրանցումը հաստատելու համար։","Test successful. A real card opens Instagram Direct to confirm registration."));
 init();
 })();
