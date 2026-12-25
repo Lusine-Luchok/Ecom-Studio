@@ -249,6 +249,7 @@
         $("member-cohort").replaceChildren();
 
         $("registration-panel")?.remove();
+        $("gift-admin-panel")?.remove();
 
         $("academy-admin").hidden = true;
         $("academy-dashboard").hidden = true;
@@ -851,6 +852,7 @@
             if (token !== epoch) return;
 
             $("academy-admin").hidden = false;
+            if (window.mountGiftAdmin) window.mountGiftAdmin(db, $("academy-admin"));
 
             for (const c of cohorts.data || []) {
                 const o = node("option", c.name);
@@ -948,3 +950,4 @@
 
     refresh().catch(error);
 })();
+

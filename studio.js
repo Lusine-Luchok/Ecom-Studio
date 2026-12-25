@@ -5,6 +5,7 @@ function translate(){root.lang=lang;document.querySelectorAll('[data-hy][data-en
 translate();toggle?.addEventListener('click',()=>{lang=lang==='hy'?'en':'hy';try{localStorage.setItem('ecom-language',lang)}catch(e){}translate()});
 const menu=document.querySelector('.menu-toggle'),nav=document.getElementById('site-nav');
 if(nav){const node=document.createElement('a');node.href='student.html';node.className='nav-portal';node.innerHTML='<span data-hy="Ուսանողի մուտք" data-en="Student portal">Ուսանողի մուտք</span>';nav.append(node);translate();}
+if(nav){const gift=document.createElement('a');gift.href='gift-cards.html';gift.innerHTML='<span data-hy="Նվեր քարտեր" data-en="Gift Cards">Նվեր քարտեր</span>';if(location.pathname.endsWith('/gift-cards.html'))gift.setAttribute('aria-current','page');nav.append(gift);const footer=document.querySelector('.footer-nav');if(footer)footer.append(gift.cloneNode(true));translate();}
 function closeMenu(){nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false')}
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav?.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const expired=Date.now()>=Date.parse('2027-01-08T00:00:00+04:00');document.querySelectorAll('.cohort-open').forEach(el=>el.hidden=expired);document.querySelectorAll('.cohort-closed').forEach(el=>el.hidden=!expired);
@@ -31,3 +32,4 @@ document.querySelectorAll('.project-remote img').forEach(img=>{
 (()=>{const section=document.getElementById('registration-countdown');if(!section)return;const deadline=Date.parse('2027-01-08T00:00:00+04:00');let timer;
 function tick(){const left=Math.max(0,Math.floor((deadline-Date.now())/1000));const vals={days:Math.floor(left/86400),hours:Math.floor(left%86400/3600),minutes:Math.floor(left%3600/60),seconds:left%60};for(const key in vals){section.querySelector('[data-count="'+key+'"]').textContent=String(vals[key]).padStart(2,'0')}if(Date.now()>=deadline){section.hidden=true;clearInterval(timer);document.querySelectorAll('.cohort-open').forEach(el=>el.hidden=true);document.querySelectorAll('.cohort-closed').forEach(el=>el.hidden=false)}}
 tick();if(!section.hidden)timer=setInterval(tick,1000);})();
+
